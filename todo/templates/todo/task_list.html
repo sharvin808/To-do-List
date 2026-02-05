@@ -1,0 +1,49 @@
+{% extends 'todo/base.html' %}
+{% block content %}
+<div class="glass-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <div>
+            <h1>Hello, {{ request.user|title }}</h1>
+            <p style="color: var(--text-secondary);">You have {{ count }} tasks pending.</p>
+        </div>
+        <form action="{% url 'logout' %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit"
+                style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-family: inherit; font-size: 0.9rem; padding: 0;">Logout</button>
+        </form>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+        <form method="GET" style="display: flex; gap: 10px;">
+            <input type="text" name="search-area" placeholder="Search tasks..." value="{{ search_input }}"
+                style="margin: 0; flex: 1;">
+            <button type="submit" class="btn btn-primary" style="padding: 10px 20px;">Search</button>
+        </form>
+        <a href="{% url 'task-create' %}" class="btn btn-primary"
+            style="width: 100%; text-align: center; display: block;">+ Add Task</a>
+    </div>
+
+    <div class="task-list">
+        {% for task in tasks %}
+        <div class="task-item">
+            <div style="display: flex; align-items: center;">
+                <div class="complete-icon {% if task.complete %}done{% else %}pending{% endif %}"></div>
+                {% if task.complete %}
+                <strike style="color: var(--text-secondary);">{{ task.title }}</strike>
+                {% else %}
+                <span>{{ task.title }}</span>
+                {% endif %}
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <a href="{% url 'task-update' task.id %}"
+                    style="color: var(--accent-blue); text-decoration: none; font-size: 0.8rem;">Edit</a>
+                <a href="{% url 'task-delete' task.id %}"
+                    style="color: #ff4d4d; text-decoration: none; font-size: 0.8rem;">Delete</a>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align: center; color: var(--text-secondary); margin-top: 40px;">No tasks found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'todo/base.html' %}
+{% block content %}
+<div class="glass-card" style="text-align: center;">
+    <h1
+        style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 3rem; margin-bottom: 20px;">
+        NexTask AI</h1>
+    <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 40px;">The next generation of task
+        management. Simple. Elegant. Fast.</p>
+
+    <div style="display: flex; gap: 20px; justify-content: center;">
+        <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
+        <a href="{% url 'login' %}" class="btn"
+            style="border: 1px solid var(--accent-blue); color: var(--accent-blue);">Login</a>
+    </div>
+</div>
+{% endblock %}

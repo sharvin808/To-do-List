@@ -1,0 +1,17 @@
+{% extends 'todo/base.html' %}
+{% block content %}
+<div class="glass-card" style="text-align: center;">
+    <div style="margin-bottom: 20px; text-align: left;">
+        <a href="{% url 'tasks' %}" style="color: var(--accent-blue); text-decoration: none;">&larr; Cancel</a>
+    </div>
+    <h2>Delete Task</h2>
+    <p style="color: var(--text-secondary);">Are you sure you want to delete <strong style="color: white;">"{{ task
+            }}"</strong>?</p>
+
+    <form method="POST" style="margin-top: 40px;">
+        {% csrf_token %}
+        <button type="submit" class="btn" style="background: #ff4d4d; color: white; width: 100%;">Confirm
+            Delete</button>
+    </form>
+</div>
+{% endblock %}
